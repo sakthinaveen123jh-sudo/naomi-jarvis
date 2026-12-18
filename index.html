@@ -88,7 +88,10 @@ small {
 
 
 <script>
+
+<script>
 function startJarvis() {
+
   const status = document.getElementById("status");
 
   const SpeechRecognition =
@@ -106,18 +109,21 @@ function startJarvis() {
   recognition.continuous = false;
   recognition.interimResults = false;
 
-  status.innerText = "JARVIS IS LISTENING...";
+  status.innerText = "LISTENING...";
 
   recognition.onresult = function(event) {
-    const command = event.results[0][0].transcript;
+
+    const command =
+      event.results[0][0].transcript;
 
     status.innerText = "YOU SAID: " + command;
 
     const speech = new SpeechSynthesisUtterance(
-      "வணக்கம்! நான் உங்கள் ஜார்விஸ். சொல்லுங்கள்."
+      "நீங்கள் சொன்னது " + command
     );
 
     speech.lang = "ta-IN";
+
     window.speechSynthesis.speak(speech);
   };
 
@@ -126,13 +132,14 @@ function startJarvis() {
   };
 
   recognition.onend = function() {
-    if (status.innerText === "JARVIS IS LISTENING...") {
-      status.innerText = "SYSTEM STANDBY";
-    }
+    console.log("Listening stopped");
   };
 
   recognition.start();
 }
+</script>
+
+  
 </script>
   
 
