@@ -86,12 +86,55 @@ small {
 
 <p id="status">SYSTEM STANDBY</p>
 
+
 <script>
 function startJarvis() {
-  document.getElementById("status").innerText =
-    "JARVIS INTERFACE ACTIVATED";
+  const status = document.getElementById("status");
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    status.innerText = "VOICE NOT SUPPORTED";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "ta-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  status.innerText = "JARVIS IS LISTENING...";
+
+  recognition.onresult = function(event) {
+    const command = event.results[0][0].transcript;
+
+    status.innerText = "YOU SAID: " + command;
+
+    const speech = new SpeechSynthesisUtterance(
+      "வணக்கம்! நான் உங்கள் ஜார்விஸ். சொல்லுங்கள்."
+    );
+
+    speech.lang = "ta-IN";
+    window.speechSynthesis.speak(speech);
+  };
+
+  recognition.onerror = function(event) {
+    status.innerText = "ERROR: " + event.error;
+  };
+
+  recognition.onend = function() {
+    if (status.innerText === "JARVIS IS LISTENING...") {
+      status.innerText = "SYSTEM STANDBY";
+    }
+  };
+
+  recognition.start();
 }
 </script>
+  
 
 </body>
 </html>
